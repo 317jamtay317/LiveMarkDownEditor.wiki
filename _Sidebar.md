@@ -6,6 +6,7 @@
 **Controls**
 
 - [MarkdownRichEditor](MarkdownRichEditor)
+- [PageView](PageView)
 - [EditorGutter](EditorGutter)
 - [SourceGutter](SourceGutter)
 - [OutlinePanel](OutlinePanel)
