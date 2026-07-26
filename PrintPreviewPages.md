@@ -3,14 +3,14 @@
 The **Print Preview**'s pages: the given document paginated **for real** — by WPF's own
 `DocumentPaginator`, the same pagination Print hands to the printer — into a vertical stack of
 **Pages** at the **Page Setup**'s oriented size and **Print Margins** (INV-061). Unlike the
-[Document Sheet](DocumentSheetBackdrop), whose **Page Breaks** only mark boundaries without
+[Document Sheet](DocumentSheetBackdrop.md), whose **Page Breaks** only mark boundaries without
 repaginating, each page here holds exactly the content the printed page would.
 
 - **Class:** `UI.Controls.PrintPreviewPages` (derives from `System.Windows.FrameworkElement`)
 - **Hosted by:** `PrintPreviewWindow`, on a scrolling canvas beside its Print action, with its state in
   `PrintPreviewViewModel`
 - **Shown through:** the `IPrintPreview` port (`WindowPrintPreview`), which the
-  [MarkdownRichEditor](MarkdownRichEditor)'s `PrintPreview` routed command (Ctrl+Shift+P) reaches
+  [MarkdownRichEditor](MarkdownRichEditor.md)'s `PrintPreview` routed command (Ctrl+Shift+P) reaches
   after re-projecting the whole Markdown source — so a Folded Section's hidden body is previewed too
   (INV-034)
 

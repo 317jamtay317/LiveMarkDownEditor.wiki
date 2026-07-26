@@ -1,7 +1,7 @@
 # SourceGutter
 
 The **Source Gutter**: the presentation-only margin strip drawn to the left of the
-[Source Panel](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md)'s `TextBox`. It shows a **Line Number** for each visible
+[Source Panel](../UbiquitousLanguage.md)'s `TextBox`. It shows a **Line Number** for each visible
 source line of the Markdown Document, mirroring the Source Panel's own line layout and scroll
 position.
 
@@ -12,7 +12,7 @@ Authored as a custom Control (class plus a ResourceDictionary for its look), per
 Control exception to the zero-code-behind rule. The gutter is **view-only**: it reads the Source
 Panel's line layout and mirrors it, and never mutates the document — so it cannot change the
 Markdown source (INV-014). It is the Source Panel counterpart of the
-[EditorGutter](EditorGutter), which serves the Visual Document.
+[EditorGutter](EditorGutter.md), which serves the Visual Document.
 
 ## How it works
 

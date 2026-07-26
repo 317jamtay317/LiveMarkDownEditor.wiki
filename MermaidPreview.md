@@ -1,7 +1,7 @@
 # MermaidPreview
 
-The **Preview Panel**'s rendering surface: a [Diagram Preview](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md) of the
-[Mermaid Diagram](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md) the caret is currently within, rendered live by the
+The **Preview Panel**'s rendering surface: a [Diagram Preview](../UbiquitousLanguage.md) of the
+[Mermaid Diagram](../UbiquitousLanguage.md) the caret is currently within, rendered live by the
 bundled Mermaid library running in a WebView2.
 
 - **Class:** `UI.Controls.MermaidPreview` (derives from `System.Windows.Controls.ContentControl`)
@@ -10,7 +10,7 @@ bundled Mermaid library running in a WebView2.
 Authored as a custom Control (interaction logic in the class), per the project's Control exception to
 the zero-code-behind rule — a WebView2 is imperative, so the control creates and drives it in code.
 Rendering is **view-only**: the control reads `DiagramSource` and draws it, and never mutates any
-Markdown Document (INV-047). It is shown in the [Preview Panel](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md), toggled
+Markdown Document (INV-047). It is shown in the [Preview Panel](../UbiquitousLanguage.md), toggled
 from the Command Bar (INV-048).
 
 ## How it works

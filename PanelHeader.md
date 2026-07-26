@@ -1,6 +1,6 @@
 # PanelHeader
 
-The [Panel Header](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md): the strip across the top of a Dockable Panel carrying
+The [Panel Header](../UbiquitousLanguage.md): the strip across the top of a Dockable Panel carrying
 the panel's title beside its **Pin Toggle** and its **Close Button** (INV-062). The Pin Toggle
 unpins a Docked panel to Auto-Hidden — its tab joins its Auto-Hide Bar — or pins an Auto-Hidden one
 back to Docked; the Close Button closes the panel, which its Command Bar View Menu toggle reopens.
@@ -9,7 +9,7 @@ surfaces: the last Docked Document Pane can be neither closed nor unpinned (INV-
 
 - **Class:** `UI.Controls.PanelHeader` — a `Control` with a default style in `PanelHeader.xaml`,
   merged by `App.xaml`.
-- **Used by:** [`MainWindow.xaml`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/MainWindow.xaml) atop the Editor Pane, the Source
+- **Used by:** [`MainWindow.xaml`](../../src/UI/MainWindow.xaml) atop the Editor Pane, the Source
   Panel, and the Preview Panel (docked and in their Panel Flyouts alike). The Side Dock's tab strip
   hosts equivalent pin/close buttons directly, acting on the tab the dock presents.
 
@@ -19,7 +19,7 @@ The header is stateless chrome: the host binds its title, its pin state, and the
 the same control serves every panel. The pin glyph turns with `IsPinned` — upright while pinned,
 sideways while unpinned (the Visual Studio convention) — and both buttons pass `CommandParameter`
 (the panel's `DockablePanel` value) to their commands, whose `CanExecute` drives the greyed-out
-state. Every colour is a `DynamicResource` palette lookup, so the header follows the light/dark
+state. Every color is a `DynamicResource` palette lookup, so the header follows the light/dark
 theme.
 
 ## Properties

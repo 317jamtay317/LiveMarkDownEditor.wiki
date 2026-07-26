@@ -2,7 +2,7 @@
 
 The **Folder Panel**: the presentation-only panel along the left edge of the Workspace that presents an
 open **Folder Workspace**'s **Folder Tree** — its Markdown Documents as a browsable tree of **Folder
-Entries**. It is workspace-wide: unlike the [Navigation Panel](OutlinePanel) it is **not** tied to
+Entries**. It is workspace-wide: unlike the [Navigation Panel](OutlinePanel.md) it is **not** tied to
 the Active Session, so it stays visible even when every Tab is closed. It is hidden until the user opens
 a Folder Workspace (`FolderWorkspaceViewModel.IsFolderPanelVisible`). It is presented as a tab of the
 **Side Dock** — alongside the Navigation Panel, so the two navigation panels share one column rather
@@ -13,7 +13,7 @@ than each taking its own (INV-046).
 
 Authored as a custom Control (a `TreeView` subclass plus a ResourceDictionary for its look), per the
 project's Control exception to the zero-code-behind rule — the same pattern as the
-[OutlinePanel](OutlinePanel). The panel is **view-only**: it reads the Folder Tree and raises
+[OutlinePanel](OutlinePanel.md). The panel is **view-only**: it reads the Folder Tree and raises
 activation, and never mutates any document or the filesystem (INV-043).
 
 ## How it works

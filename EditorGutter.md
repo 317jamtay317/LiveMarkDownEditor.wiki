@@ -1,7 +1,7 @@
 # EditorGutter
 
 The **Editor Gutter**: the presentation-only margin strip drawn to the left of the
-[MarkdownRichEditor](MarkdownRichEditor). It shows a **Line Number** for each visible content line
+[MarkdownRichEditor](MarkdownRichEditor.md). It shows a **Line Number** for each visible content line
 of the Visual Document and a **Fold Toggle** (a chevron) beside each Section Heading that Folds or
 Unfolds that Section on click.
 

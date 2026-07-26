@@ -1,6 +1,6 @@
 # PanelColumn
 
-The attached behaviour that owns a [Panel Column](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md)'s width — the Workspace
+The attached behaviour that owns a [Panel Column](../UbiquitousLanguage.md)'s width — the Workspace
 grid column holding a toggleable panel. While its panel is shown the column takes the width the
 user last dragged its Panel Splitter to (or `VisibleWidth` until it has been dragged); while its
 panel is hidden — Closed or Auto-Hidden — the column takes **no width at all**, so the Visual
@@ -10,7 +10,7 @@ and the Source Panel's exactly while the Editor Pane is not Docked (INV-063).
 
 - **Class:** `UI.Controls.PanelColumn` — a static attached-property behaviour targeting
   `ColumnDefinition`.
-- **Used by:** [`MainWindow.xaml`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/MainWindow.xaml) on the editing grid's Editor,
+- **Used by:** [`MainWindow.xaml`](../../src/UI/MainWindow.xaml) on the editing grid's Editor,
   Source, and Preview columns.
 
 ## How it works

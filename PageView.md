@@ -1,6 +1,6 @@
 # PageView
 
-**Page View**: the presentation mode that lays the [MarkdownRichEditor](MarkdownRichEditor)'s Visual
+**Page View**: the presentation mode that lays the [MarkdownRichEditor](MarkdownRichEditor.md)'s Visual
 Document out on a **Document Sheet** of whole US Letter **Pages** floating on a scrolling canvas — the
 way a word processor shows a page — so every element, **tables included**, is confined to one page width
 instead of stretching to the pane, and the Sheet gains its next Page as soon as the content needs it.
@@ -15,9 +15,9 @@ Document or the result of a Capture (INV-058).
   96 dpi, and the whole-Page arithmetic (`PageCount`, `HeightFor`, `TrailingSpaceFor`), each
   parameterized by the page height the Page Setup's orientation yields
 - **Setup:** `UI.Core.PageSetup` — the orientation and margins the Sheet is laid out under (INV-061)
-- **Sheet:** [DocumentSheetBackdrop](DocumentSheetBackdrop) — the paper and the Page Break rules,
+- **Sheet:** [DocumentSheetBackdrop](DocumentSheetBackdrop.md) — the paper and the Page Break rules,
   drawn behind the editor
-- **Canvas colour:** `EditorCanvasBrush` (in `Palette.Light.xaml` / `Palette.Dark.xaml`)
+- **Canvas color:** `EditorCanvasBrush` (in `Palette.Light.xaml` / `Palette.Dark.xaml`)
 
 Authored as an attached behaviour — the sanctioned home for view-interaction logic outside a ViewModel
 — so the page-view concern lives here rather than swelling `MarkdownRichEditor`. The editor gets only a
@@ -32,7 +32,7 @@ pane while prose wraps, and every widen (above all **maximising**) reflows the w
 View fixes this at the root: it lays the document out on a Sheet of one fixed width, so content width
 no longer tracks the pane.
 
-The behaviour is attached to the surface `Grid` that holds the [Editor Gutter](EditorGutter) and the
+The behaviour is attached to the surface `Grid` that holds the [Editor Gutter](EditorGutter.md) and the
 editor, inside an outer `ScrollViewer` (the canvas). On enter it:
 
 - **stops the editor scrolling itself** (`VerticalScrollBarVisibility = Disabled`) so it grows to its
@@ -48,7 +48,7 @@ editor, inside an outer `ScrollViewer` (the canvas). On enter it:
   reload, an Unfold) — coalesced to one snap per dispatcher cycle, since setting the filler resizes the
   Sheet and lands straight back there. Because the filler rides on the page margin, the Sheet's own
   height stays the measure of the content: subtracting the filler back off recovers it;
-- **hands the paper to the [DocumentSheetBackdrop](DocumentSheetBackdrop)** by making the editor's
+- **hands the paper to the [DocumentSheetBackdrop](DocumentSheetBackdrop.md)** by making the editor's
   `Background` transparent, so the Sheet's fill and its Page Break rules are drawn *behind* the Visual
   Document and a break passes under the text instead of striking through it;
 - **centres the pair on the canvas** natively — the canvas does not scroll horizontally, so it measures
@@ -57,7 +57,7 @@ editor, inside an outer `ScrollViewer` (the canvas). On enter it:
 - **paints the canvas** with `EditorCanvasBrush` (darker than the Sheet, so the page edge reads);
 - **follows the caret** by scrolling the canvas to keep it in view as the user types or navigates
   (the editor's own caret-into-view is disabled with its scroll);
-- **re-points [Scroll Sync](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/Invariants.md#inv-015)** so the Source Panel syncs to the canvas rather
+- **re-points [Scroll Sync](../Invariants.md#inv-015)** so the Source Panel syncs to the canvas rather
   than the editor, which no longer scrolls itself.
 
 On exit it restores every one of these to the plain full-pane surface, and the editor scrolls itself

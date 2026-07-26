@@ -1,15 +1,15 @@
 # CommandTip
 
-The [Command Tip](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md): the themed tooltip the [Command Bar](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md)
+The [Command Tip](../UbiquitousLanguage.md): the themed tooltip the [Command Bar](../UbiquitousLanguage.md)
 — and the editor's other command buttons — shows on hover. In place of a bare one-line hint it names the
 action and explains it: the action's **Name** as a heading, a short line saying what the action *does*,
 and, when the action has one, its key gesture as a small chip.
 
 - **Class:** `UI.Controls.CommandTip` (derives from `System.Windows.Controls.ToolTip`)
-- **Default style:** [`Controls/CommandTip.xaml`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/Controls/CommandTip.xaml), merged in
-  [App.xaml](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/App.xaml)
+- **Default style:** [`Controls/CommandTip.xaml`](../../src/UI/Controls/CommandTip.xaml), merged in
+  [App.xaml](../../src/UI/App.xaml)
 - **Used by:** every command button, dropdown header, and dropdown entry in
-  [MainWindow.xaml](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/MainWindow.xaml)
+  [MainWindow.xaml](../../src/UI/MainWindow.xaml)
 
 Authored as a custom Control — a `ToolTip` subclass plus a ResourceDictionary for its look — per the
 project's Control exception to the zero-code-behind rule. It is presentation-only: a Command Tip names
@@ -19,17 +19,17 @@ and explains an action, it never performs one.
 
 WPF's stock `ToolTip` is a pale, system-drawn popup that ignores the palette; in the dark theme it reads
 as a glaring near-white box — the same bug the stock `TextBox` and `ComboBox` carry, which
-[`Themes/Controls.xaml`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/Themes/Controls.xaml) fixes with implicit styles. Deriving from
+[`Themes/Controls.xaml`](../../src/UI/Themes/Controls.xaml) fixes with implicit styles. Deriving from
 `ToolTip` lets a Command Tip do two things at once:
 
 - **carry structured content** — a heading, a detail line, and an optional gesture, rather than one flat
   string; and
-- **paint itself from the active palette** — every colour in its template is a `DynamicResource` lookup,
-  so a theme swap recolours it live.
+- **paint itself from the active palette** — every color in its template is a `DynamicResource` lookup,
+  so a theme swap recolors it live.
 
 Because a `CommandTip` *is* a `ToolTip`, it is assigned straight to an element's `ToolTip` and shown with
 its own template — no stock tooltip is wrapped around it. The plain-string tooltips that remain (the
-Editor Gutter's Fold Toggle, the Flowchart Builder's connector handle) are themed by the sibling implicit
+Editor Gutter's Fold Toggle, the Diagram Builder's connector handle) are themed by the sibling implicit
 `ToolTip` style in `Themes/Controls.xaml`.
 
 ## Properties
@@ -67,7 +67,7 @@ named the same way to a sighted user hovering and to an assistive-technology use
 
 By default WPF hides a control's tooltip once the control is disabled — but a greyed-out command is
 exactly when the user most wants to know what it is and why it is unavailable. So the shared command
-styles in [`Themes/Controls.xaml`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/Themes/Controls.xaml) — `CommandButton` (the base for every
+styles in [`Themes/Controls.xaml`](../../src/UI/Themes/Controls.xaml) — `CommandButton` (the base for every
 command button), `CommandMenuItem` (a dropdown header), and `CommandMenuEntry` (a dropdown entry) — set:
 
 ```xml
@@ -80,9 +80,9 @@ them show their Command Tip whether enabled or not.
 
 ## Tests
 
-- [`CommandTipTests`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/tests/UI.Tests/Controls/CommandTipTests.cs) — the control is a `ToolTip`, and
+- [`CommandTipTests`](../../tests/UI.Tests/Controls/CommandTipTests.cs) — the control is a `ToolTip`, and
   its three properties round-trip and default to empty.
-- [`CommandTipStyleTests`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/tests/UI.Tests/Themes/CommandTipStyleTests.cs) — the `CommandTip` default
-  style and the implicit `ToolTip` style are defined, target the right types, and take every colour from
-  the palette (no literal a theme swap could not recolour); and the shared command styles set
+- [`CommandTipStyleTests`](../../tests/UI.Tests/Themes/CommandTipStyleTests.cs) — the `CommandTip` default
+  style and the implicit `ToolTip` style are defined, target the right types, and take every color from
+  the palette (no literal a theme swap could not recolor); and the shared command styles set
   `ToolTipService.ShowOnDisabled` so a disabled command still shows its tip.

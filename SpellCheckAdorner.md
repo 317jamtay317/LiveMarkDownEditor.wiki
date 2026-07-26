@@ -1,7 +1,7 @@
 # SpellCheckAdorner
 
 The **SpellCheckAdorner** draws red squiggles under the misspelled words of the
-[MarkdownRichEditor](MarkdownRichEditor)'s Visual Document. It replaces WPF's built-in spell
+[MarkdownRichEditor](MarkdownRichEditor.md)'s Visual Document. It replaces WPF's built-in spell
 check, which cannot segment code-like identifiers and so flags the whole of
 `this.ShouldBe().Invld()` instead of only the genuinely misspelled part.
 
@@ -17,8 +17,8 @@ segmentation. Two things follow that it cannot do:
    linguistic content); this adorner skips any run so tagged.
 2. **Segment identifiers.** `this.ShouldBe().Invld()` must break into `this` / `Should` / `Be` /
    `Invld` so each is judged on its own and only `Invld` is flagged. That segmentation is the
-   camelCase- and punctuation-aware [`WordTokenizer`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/Spelling/WordTokenizer.cs); the
-   dictionary lookups come from [`SpellCheckScanner`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/Spelling/SpellCheckScanner.cs)
+   camelCase- and punctuation-aware [`WordTokenizer`](../../src/UI/Spelling/WordTokenizer.cs); the
+   dictionary lookups come from [`SpellCheckScanner`](../../src/UI/Spelling/SpellCheckScanner.cs)
    over an `ISpellDictionary` (the OS speller, via `WindowsSpellDictionary`).
 
 ## How it works
@@ -37,7 +37,7 @@ segmentation. Two things follow that it cannot do:
 The adorner does not paint the squiggles interactively (`IsHitTestVisible = false`), but it does own
 the authoritative list of Misspelling ranges, so it answers one query for the editor:
 `MisspellingAt(TextPointer)` returns the Misspelling under a point, or `null`. On a right-click the
-[MarkdownRichEditor](MarkdownRichEditor) uses it to decide whether to head the Editor Context Menu
+[MarkdownRichEditor](MarkdownRichEditor.md) uses it to decide whether to head the Editor Context Menu
 with Spelling Suggestions — `SpellingSuggestions.For(word, dictionary)` over the same
 `ISpellDictionary`, gathered into the menu by `EditorContextMenu.Fill`. Choosing a suggestion calls
 `MarkdownRichEditor.CorrectMisspelling`, which swaps the Misspelling's span through the same

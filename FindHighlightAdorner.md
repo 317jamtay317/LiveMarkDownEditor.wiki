@@ -1,9 +1,9 @@
 # FindHighlightAdorner
 
 The **FindHighlightAdorner** draws the Find highlights over the
-[MarkdownRichEditor](MarkdownRichEditor)'s Visual Document: a translucent fill behind every
+[MarkdownRichEditor](MarkdownRichEditor.md)'s Visual Document: a translucent fill behind every
 Match, with the Current Match filled more strongly and outlined. It is the visible half of Find; the
-matching itself is the pure [`MatchFinder`](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/Find/MatchFinder.cs).
+matching itself is the pure [`MatchFinder`](../../src/UI/Find/MatchFinder.cs).
 
 - **Class:** `UI.Controls.FindHighlightAdorner` (derives from `System.Windows.Documents.Adorner`)
 - **Attached by:** `MarkdownRichEditor` on `Loaded`, into the editor's `AdornerLayer`.

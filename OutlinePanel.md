@@ -2,7 +2,7 @@
 
 The **Navigation Panel**: the presentation-only panel along the left edge of the Workspace that lists
 the Active Session's **Outline** — every **Section Heading** as a clickable **Outline Entry**,
-indented by heading level. It is presented as a tab of the [Side Dock](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md)
+indented by heading level. It is presented as a tab of the [Side Dock](../UbiquitousLanguage.md)
 (alongside the Folder Panel, so the two share one column) and is hidden until the user toggles it on
 (`SideDockViewModel.IsNavigationTabVisible`, INV-046).
 
@@ -11,7 +11,7 @@ indented by heading level. It is presented as a tab of the [Side Dock](https://g
 
 Authored as a custom Control (a `ListBox` subclass plus a ResourceDictionary for its look), per the
 project's Control exception to the zero-code-behind rule — the same pattern as the
-[EditorGutter](EditorGutter). The panel is **view-only**: it reads the editor's Outline and drives
+[EditorGutter](EditorGutter.md). The panel is **view-only**: it reads the editor's Outline and drives
 Navigation, and never mutates the document — so it cannot change the Markdown source (INV-012).
 
 ## How it works
@@ -19,7 +19,7 @@ Navigation, and never mutates the document — so it cannot change the Markdown 
 The panel mirrors the editor through its `Editor` dependency property (bound the same way as the
 gutter):
 
-- **Listing** — on [`MarkdownRichEditor.OutlineChanged`](MarkdownRichEditor) it sets its
+- **Listing** — on [`MarkdownRichEditor.OutlineChanged`](MarkdownRichEditor.md) it sets its
   `ItemsSource` to `MarkdownRichEditor.Outline`, the ordered list of every Section Heading (including
   ones inside a Folded Section Body, so the whole document is always represented). Each Outline Entry
   is indented by `HeadingLevelToIndentConverter` so subsections nest under their parents.

@@ -1,6 +1,6 @@
 # MermaidDiagramView
 
-The inline picture of a [Mermaid Diagram](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md) in the Visual Document. A Mermaid
+The inline picture of a [Mermaid Diagram](../UbiquitousLanguage.md) in the Visual Document. A Mermaid
 Diagram is shown in the editing surface as its **rendered image**, not as source code (INV-047); this
 control is that image.
 
@@ -9,13 +9,13 @@ control is that image.
   Capture re-emits the fenced ```` ```mermaid ```` block)
 
 Authored as a custom Control that builds its content in code, per the project's Control exception to the
-zero-code-behind rule — the same pattern as [MermaidPreview](MermaidPreview). It holds no diagram
+zero-code-behind rule — the same pattern as [MermaidPreview](MermaidPreview.md). It holds no diagram
 state that Capture reads: the source lives on the host container's `MermaidDiagramRole`, so the picture
 is purely presentation and rendering it never changes the Markdown Document (INV-047).
 
 ## How it works
 
-The [MarkdownToFlowDocumentProjector](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/Wysiwyg/MarkdownToFlowDocumentProjector.cs) projects
+The [MarkdownToFlowDocumentProjector](../../src/UI/Wysiwyg/MarkdownToFlowDocumentProjector.cs) projects
 a `mermaid` fenced Code Block as a `BlockUIContainer` hosting a `MermaidDiagramView` with the diagram's
 `Source` — a **pure, synchronous** projection (INV-003); no rendering happens here.
 
@@ -31,8 +31,8 @@ Until the picture arrives — or if the diagram cannot be rendered (no renderer,
 rejects) — the control shows the diagram's **source text** in a code-like box, so a diagram is never an
 empty hole (the Image fallback of INV-031, reached for a diagram).
 
-Double-clicking the picture opens the [Flowchart Builder](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md) on that diagram
-(handled by the editor); the [Source Panel](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md) edits the raw source.
+Double-clicking the picture opens the [Diagram Builder](../UbiquitousLanguage.md) on that diagram
+(handled by the editor); the [Source Panel](../UbiquitousLanguage.md) edits the raw source.
 
 ## Properties
 

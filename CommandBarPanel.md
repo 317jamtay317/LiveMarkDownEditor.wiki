@@ -1,13 +1,13 @@
 # CommandBarPanel
 
-The layout panel behind the [Command Bar](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md). It lays its items out in one
+The layout panel behind the [Command Bar](../UbiquitousLanguage.md). It lays its items out in one
 horizontal row and, when they would run past the available width, collapses whole groups of actions to
 their single dropdown — lowest `CollapseOrder` first — so nothing is ever pushed off-screen (INV-054).
-While the row is wide enough, every group shows its individual [Command Icons](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/docs/UbiquitousLanguage.md)
+While the row is wide enough, every group shows its individual [Command Icons](../UbiquitousLanguage.md)
 instead.
 
 - **Class:** `UI.Controls.CommandBarPanel` (derives from `System.Windows.Controls.Panel`)
-- **Used by:** the Command Bar in [MainWindow.xaml](https://github.com/317jamtay317/LiveMarkDownEditor/blob/main/src/UI/MainWindow.xaml), in place of the
+- **Used by:** the Command Bar in [MainWindow.xaml](../../src/UI/MainWindow.xaml), in place of the
   `DockPanel` it once used.
 
 Authored as a custom layout panel — a `Panel` subclass with measure/arrange logic, the panel counterpart
