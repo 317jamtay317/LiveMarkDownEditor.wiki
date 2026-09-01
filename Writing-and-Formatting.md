@@ -86,6 +86,12 @@ The quote button quotes every block your selection touches, and unquotes a selec
 works on whole blocks — Markdown's `>` applies to a whole line, so quoting half a paragraph is not
 something Markdown can express.
 
+To stop quoting, press **Enter twice** at the end of the quote: the first gives you a new quoted
+line, the second takes that line out of the quote and leaves you in a plain paragraph below it. A
+quote has no closing mark to type past, so this is the way out from the keyboard. Do it on a blank
+line in the *middle* of a quote and the quote splits — whatever was below the line stays quoted,
+under the new paragraph.
+
 ## Footnotes
 
 Put the cursor where the note belongs and press the footnote button. Two things happen:

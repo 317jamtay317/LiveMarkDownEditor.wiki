@@ -67,6 +67,7 @@ no shortcut — they are on the command bar.
 | --- | --- |
 | `Ctrl`+Click a link | Follow it — the web in your browser, a `.md` file in a new tab |
 | Click a checkbox | Tick or untick that task |
+| `Enter` twice in a block quote | Leave the quote and carry on in a plain paragraph below it |
 | Double-click a diagram | Open the Diagram Builder on it |
 | Right-click a misspelling | Suggestions and *Add to Dictionary* |
 | Right-click a tab | Pin, unpin, and the close actions |
