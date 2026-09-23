@@ -72,6 +72,9 @@ no shortcut — they are on the command bar.
 | Right-click a misspelling | Suggestions and *Add to Dictionary* |
 | Right-click a tab | Pin, unpin, and the close actions |
 | Double-click a file in the folder tree | Open it in a tab (`Enter` does the same) |
+| `F2` in the folder tree | Rename the selected file, in place on its row |
+| `Delete` in the folder tree | Delete the selected file (asks first, goes to the Recycle Bin) |
+| Right-click a file in the folder tree | *Rename file* and *Delete file* |
 | `Esc` | Dismiss an open panel flyout |
 
 ## Next

@@ -63,8 +63,37 @@ a docs directory, a repository's `docs/`.
   doing anything. The circular arrow beside the folder name rescans on demand.
 - The open folder is remembered and reopened next time you launch.
 
-Browsing the tree never changes any document, and the folder panel is not tied to the active tab — it
-keeps showing the folder even with no document open, so you can browse to one.
+Browsing the tree never changes any document, and the folder panel keeps showing the folder even with
+no document open, so you can browse to one.
+
+### The tree follows your tabs
+
+Switch tabs and the file that tab is editing is **highlighted in the tree** — the folders above it open
+and it scrolls into view — so you can always see where the document you are reading lives. A tab holding
+a file from outside the open folder, or one you have not saved yet, leaves nothing highlighted.
+
+This is also what decides where a **new** document is offered to be saved: with nothing highlighted it
+is the open folder's root, and clicking a subfolder (after you have made the new document) offers that
+subfolder instead. Clicking a file offers the folder holding it, so a new note lands beside the one you
+were reading. It only chooses where the dialog opens — you can still save anywhere.
+
+### Deleting a file
+
+Right-click a file and choose **Delete file**, or select it and press `Delete`. You are always asked
+whether you are sure first, and the file goes to the **Recycle Bin**, so a mistake can be undone from
+Windows. If the file is open in a tab, that tab closes too, and any unsaved changes in it are asked
+about first — cancelling there cancels the delete and keeps the file. Folders cannot be deleted from
+the tree.
+
+### Renaming a file
+
+Select a file and press `F2`, or right-click it and choose **Rename file**, then type the new name
+right there in the tree. Press `Enter` (or click away) to rename it, or `Escape` to leave it as it was.
+You can leave off the `.md`, since the file keeps its extension. A name that can't be used — blank, one
+with a character Windows forbids, a reserved name like `CON`, or one another file in the folder already
+has — is explained and nothing changes, so a typo never overwrites another file. If the file is open in
+a tab, the tab stays open under the new name, unsaved changes and all. Folders cannot be renamed from
+the tree.
 
 The folder panel and the [outline](Finding-and-Navigating) share the left edge as two tabs of one
 dock, so neither costs you a whole column.
