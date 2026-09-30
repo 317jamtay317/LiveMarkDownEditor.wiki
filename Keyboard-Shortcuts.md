@@ -7,9 +7,10 @@ whole list in one place.
 
 | | |
 | --- | --- |
-| `Ctrl+N` | New document, in a new tab |
+| `Ctrl+N` | New document — named in place in the tree, or saved where you choose first |
 | `Ctrl+O` | Open a file |
 | `Ctrl+S` | Save |
+| `Ctrl+Shift+S` | Save As |
 | `Ctrl+W` | Close the current tab |
 
 ## Formatting

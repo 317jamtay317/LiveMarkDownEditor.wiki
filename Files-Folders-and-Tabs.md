@@ -4,9 +4,10 @@
 
 | | |
 | --- | --- |
-| `Ctrl+N` | New document, in a new tab |
+| `Ctrl+N` | New document — named in place in the tree, or saved where you choose first (see below) |
 | `Ctrl+O` | Open a file, in a new tab |
-| `Ctrl+S` | Save (you are asked where the first time) |
+| `Ctrl+S` | Save |
+| `Ctrl+Shift+S` | Save As — save the document somewhere else |
 | `Ctrl+W` | Close the current tab |
 
 The clock icon opens **Open recent** — the files you last opened or saved, newest first. The same
@@ -51,16 +52,20 @@ nothing at all is pinned, so you always have a tab strip.
 
 ## The folder workspace
 
-**Open folder** (the folder-with-arrow icon) points the editor at a directory and shows its Markdown
-files as a tree in the folder panel. It turns the editor into a lightweight knowledge base — a vault,
+**Open folder** (the folder-with-arrow icon) points the editor at a directory and shows its folders and
+Markdown files as a tree in the folder panel, laid out the way VS Code's Explorer lays out a folder. It turns the editor into a lightweight knowledge base — a vault,
 a docs directory, a repository's `docs/`.
 
 - **Double-click a file** (or select it and press `Enter`) to open it in a tab.
-- Only Markdown files appear, and any folder with no Markdown beneath it is hidden — so a source
-  repository shows you its documentation and nothing else.
+- **Every folder appears**, even an empty one, and of the files only the Markdown ones. Version-control
+  stores — `.git`, `.svn`, `.hg`, `.jj` — never appear.
+- Anything your `.gitignore` ignores — `node_modules`, `bin`, build output — is shown **dimmed** rather
+  than hidden, exactly as VS Code dims it. It still opens and works like anything else; the grey just
+  says "not your notes". Outside a Git repository, or without Git installed, nothing is dimmed.
 - Within each folder, subfolders come first, then files, each sorted by name.
-- The tree **tracks the folder live**: a file added, renamed or removed on disk shows up without you
-  doing anything. The circular arrow beside the folder name rescans on demand.
+- The tree **tracks the folder live**: a file or folder added, renamed or removed on disk — or an edited
+  `.gitignore` — shows up without you doing anything. The circular arrow beside the folder name rescans
+  on demand.
 - The open folder is remembered and reopened next time you launch.
 
 Browsing the tree never changes any document, and the folder panel keeps showing the folder even with
@@ -94,6 +99,38 @@ with a character Windows forbids, a reserved name like `CON`, or one another fil
 has — is explained and nothing changes, so a typo never overwrites another file. If the file is open in
 a tab, the tab stays open under the new name, unsaved changes and all. Folders cannot be renamed from
 the tree.
+
+### Creating a file
+
+Press `Ctrl+N` with a folder or file selected in the tree, or click **New file** (the page-with-a-plus
+icon at the top of the tree), or right-click and choose **New file**. As in VS Code, an empty name box
+appears in the tree — inside the selected folder, or beside the selected file, below that folder's
+subfolders. Type the name and press `Enter`: the `.md` is added if you leave it off, a path like
+`drafts/ideas` creates the `drafts` folder too, and ending the name with `/` makes a folder instead. The
+new file opens in a tab with the cursor in it, ready to type. `Escape`, or a blank name, creates nothing.
+
+With **nothing** selected in the tree — or no folder open — `Ctrl+N` asks where to save the new document
+straight away, starting in the open folder, and opens the file you create. Cancel, and nothing is made.
+So a new document is always saved from the start.
+
+To put a document somewhere else later, use **Save As** (`Ctrl+Shift+S`): it asks for a new location and
+the tab follows the document there, leaving the old file as it was.
+
+### Creating a folder
+
+Click **New folder** (the folder-with-a-plus icon beside the circular arrow at the top of the tree), or
+right-click a folder, a file, or empty space and choose **New folder**. An empty name box appears right
+in the tree:
+
+- with a **folder** selected, inside that folder (it opens to show the box);
+- with a **file** selected, beside it, in the folder holding it;
+- with **nothing** selected — or after right-clicking empty space — at the top of the open folder.
+
+Type the name and press `Enter` (or click away) to create it, or press `Escape` to change your mind;
+leaving the name blank creates nothing, too. A path like `2026/q3` creates both folders. A name that
+can't be used — one with a character Windows forbids, a reserved name like `CON`, or one that another
+file or folder there already has — is explained and nothing is created. The new folder appears in the tree, highlighted, so a new document
+you save next is offered that folder.
 
 The folder panel and the [outline](Finding-and-Navigating) share the left edge as two tabs of one
 dock, so neither costs you a whole column.

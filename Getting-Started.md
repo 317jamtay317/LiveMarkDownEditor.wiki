@@ -34,7 +34,8 @@ turn them on from the view controls at the right of the command bar.
 3. Press `Ctrl+S` to save. You are asked where to put it the first time.
 
 To open an existing file, press `Ctrl+O`, or drop to the **Open recent** menu (the clock icon) for
-something you had open before. `Ctrl+N` starts a new document in a new tab.
+something you had open before. `Ctrl+N` starts a new document: with a folder open and a folder
+selected, you name it right in the tree; otherwise you are asked where to save it first.
 
 ## Opening `.md` files from Windows
 
