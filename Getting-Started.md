@@ -43,6 +43,10 @@ Double-click a `.md` file in Explorer, or use *Open with*, and it opens here. If
 running the file joins that window as a new tab rather than starting a second copy — and if the file
 is already open, its existing tab is simply brought to the front.
 
+Either way the **folder panel opens on the folder the file lives in**, with the file highlighted, so
+you can see what sits beside it. If the folder you already have open contains the file, that folder
+stays open.
+
 Recently used files are also on the editor's Windows taskbar **jump list**: right-click the taskbar
 icon to reopen one.
 
