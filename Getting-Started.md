@@ -39,9 +39,11 @@ selected, you name it right in the tree; otherwise you are asked where to save i
 
 ## Opening `.md` files from Windows
 
-Double-click a `.md` file in Explorer, or use *Open with*, and it opens here. If the editor is already
-running the file joins that window as a new tab rather than starting a second copy — and if the file
-is already open, its existing tab is simply brought to the front.
+Double-click a `.md` file in Explorer, or use *Open with*, and it opens here. If the editor is closed,
+the file opens **on its own**, the way VS Code opens a file: the tabs you had open last time are not
+reopened around it. If the editor is already running the file joins that window as a new tab rather
+than starting a second copy — and if the file is already open, its existing tab is simply brought to
+the front.
 
 Either way the **folder panel opens on the folder the file lives in**, with the file highlighted, so
 you can see what sits beside it. If the folder you already have open contains the file, that folder
@@ -55,6 +57,10 @@ icon to reopen one.
 When you close the editor it remembers your open tabs, which of them were pinned, your open folder,
 and how your panels were arranged. All of it comes back next time you launch. Unsaved documents are
 not remembered — there is no file to remember them against, so save anything you want to keep.
+
+Launching by double-clicking a `.md` file is the exception: your recent files, folder, and panels come
+back, but your tabs do not — the file you double-clicked is the only tab, as in VS Code. If that file
+cannot be opened, your tabs come back as usual.
 
 ## Light and dark
 

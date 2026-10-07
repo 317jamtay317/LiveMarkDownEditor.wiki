@@ -69,7 +69,8 @@ a docs directory, a repository's `docs/`.
 - The open folder is remembered and reopened next time you launch.
 - **Double-click a `.md` file in Explorer** and the tree opens on the folder that file lives in, with
   the file highlighted — whether the editor was closed or already running. If the folder you already
-  have open contains the file, that folder stays open.
+  have open contains the file, that folder stays open. When the editor was closed, the file opens on its
+  own, without last time's tabs, as in VS Code.
 
 Browsing the tree never changes any document, and the folder panel keeps showing the folder even with
 no document open, so you can browse to one.
