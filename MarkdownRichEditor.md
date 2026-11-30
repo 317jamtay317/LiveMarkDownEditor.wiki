@@ -37,6 +37,7 @@ two directions echoing each other.
 | `MatchCount` | `int` | `0` | **Read-only.** The number of Matches for the current `FindQuery`. |
 | `MatchSummary` | `string` | `""` | **Read-only.** The Find Bar's summary: empty with no query, `"No results"`, or `"{ordinal} of {count}"`. |
 | `SyntaxHighlighter` | `ISyntaxHighlighter?` | `null` | The tokenizer each Code Block's Syntax Highlighting is colored by (INV-064). Left unbound, Code Blocks show their code plain. |
+| `ContentInset` | `Thickness` | `0` | The Content Inset: the space between the surface's edge and its text. Applied to the Visual Document's own page padding, not to `Padding` — see **Pointer Selection** below (INV-079). Set by [PageView](PageView.md) to the Page's Print Margins. |
 
 ## Formatting Actions (Toggle Code, Lists &amp; Tables)
 
@@ -73,6 +74,8 @@ command bar or a key gesture, so it has no routed command (INV-024).
 | `ToggleTaskMarkerAt(TextPointer? position)` | Flips the Task Marker at `position`, changing nothing else. Returns `false` — and makes no edit — when the position is not on a Task Marker, so the click places the caret as usual. Called by the control's `OnPreviewMouseLeftButtonDown`. |
 | `ContinueTaskListAtCaret()` | Breaks the line in a task item and gives the new List Item its own unchecked Task Marker, the way a bullet or a number carries to the next item (INV-023). Returns `false` outside a task item, so Enter behaves as usual. Called by the control's `OnPreviewKeyDown`. |
 | `MarkContinuedTaskItemAtCaret()` | The rule behind the above, on its own: marks the List Item at the caret when the item before it is a task item and it is not. Split out because the paragraph break runs through a WPF editing command that needs a focused editor, so only this half is testable headless. |
+| `LeaveTableAtCaret()` | Answers Enter inside a Table: from its last row the caret goes to the line below the Table — the line a Block Island always keeps (INV-055) — and from any other row to the same column of the row below. A pipe table cell is one line, so Enter never splits one; WPF would answer it with a second paragraph in the cell that Capture then discards (INV-077). Returns `false` outside a Table, so Enter behaves as usual. Called by the control's `OnPreviewKeyDown`. |
+| `LeaveBlockQuoteAtCaret()` | Answers Enter on an empty line inside a Block Quote: the line leaves the quote and becomes a plain paragraph below it, with the caret on it — a Block Quote has no closing mark to type past, so two Enters at the end of a quoted paragraph are how the user stops quoting (INV-078). A line in the middle of a quote splits it, the blocks below staying quoted; a quote the line was alone in is removed. Returns `false` anywhere else, so Enter behaves as usual. Called by the control's `OnPreviewKeyDown`. |
 
 `UI.Wysiwyg.TaskMarkerEditing` is the one definition of a Task Marker: it composes the marker (glyph
 plus role) for the Projector, `ListFormatting`, and this toggle alike, and updates the glyph and the
@@ -215,12 +218,39 @@ handling text-changed directly.
   `FontWeight` / `FontStyle`) round-trip to `**` / `*`.
 - **Re-entrancy guard:** an internal flag plus a "last captured" comparison stop a Capture-driven
   update to `Markdown` from re-Projecting (which would reset the caret).
+- **Pointer Selection:** a drag selects exactly the characters the pointer travelled over (INV-079).
+  Two WPF defaults had to be dealt with to get that:
+  - `RichTextBox.AutoWordSelection` defaults to **true** (unlike `TextBox`), which rounds both ends of
+    a drag out to whole words and, in a block that wraps, runs the selection on past the pointer to
+    the block's end. The constructor turns it off. It is set there rather than in the control's
+    ResourceDictionary because it is selection behaviour rather than look, and because no Style is in
+    play before the control is in a window — a unit test constructing the control directly would not
+    see a Style setter.
+  - WPF does not account for a `RichTextBox`'s `Padding` when a drag *extends* a selection on a
+    surface whose own scrolling is off — the moving end lands `Padding.Top` pixels below the pointer.
+    The mouse-*down* is unaffected, and so is `GetPositionFromPoint`, which is what made this look
+    like a runaway selection rather than an offset one. Page View used to be exactly that surface (its
+    scrolling was disabled so the canvas scrolled the Sheet), and its Print Margins were an inch of
+    padding — so a drag inside a short document jumped to its last line. The inset therefore rides on
+    `ContentInset`, which the control applies to `Document.PagePadding`: it looks the same and *is*
+    part of the text layout. It is re-applied after every projection, because a projection mints a
+    fresh Visual Document, and in `OnApplyTemplate`, because a `RichTextBox` resets its document's page
+    padding when it takes up its template.
+- **Large documents (INV-094, INV-095).** An edit re-Captures only the top-level blocks it changed
+  (`IncrementalCapture`, told which blocks by `ChangedBlocks` and the caret and selection), and the
+  Status Bar's counts and caret line catch up once typing or caret movement pauses — so a keystroke in
+  a 730 KB document costs a couple of milliseconds rather than a hundred and fifty. A Large Document
+  (64 KB of source or more) is opened by Progressive Projection: the first piece is shown at once and the
+  rest is added at background priority while the editor is read-only and Captures nothing; `Markdown`
+  stays the whole source throughout, and a newer source abandons the rest of an older one. Mermaid
+  Diagrams are rendered as they near the Viewport (INV-047).
 - **Live external updates:** when the bound Editor Session replaces `Markdown` (e.g. the Watched
   File changed on disk), the Visual Document is re-Projected to match.
 - **Page View:** by default the Visual Document is laid out on a Document Sheet of whole 8.5 × 11 Pages
   floating on a canvas (like a word processor), confining every element — tables included — to one page
-  width and growing a Page as soon as the content needs it. This is the [PageView](PageView.md)
-  behaviour, not this control: the editor exposes only a small `RevealRectOverride` seam so find-match
+  width and growing a Page as soon as the content needs it. The editor covers only the **Sheet Window**
+  — the part of the Sheet the canvas shows — and scrolls itself to match it, so WPF lays out only the
+  lines on screen (INV-096). This is the [PageView](PageView.md) behaviour, not this control: the editor exposes only a small `RevealRectOverride` seam so find-match
   and heading jumps scroll the canvas in Page View, and in Page View it goes transparent so the
   [DocumentSheetBackdrop](DocumentSheetBackdrop.md) can draw the paper and the Page Breaks behind the
   text (INV-058).

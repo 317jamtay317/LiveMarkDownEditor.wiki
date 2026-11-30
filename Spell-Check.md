@@ -27,6 +27,11 @@ This is what to use for product names, surnames, jargon and project terms.
 - **Code is skipped.** Inline code spans and code blocks are not spell-checked — a variable name is
   not prose.
 - **Punctuation is handled**, so a word is not flagged for the comma stuck to it.
+- **Long documents stay quick.** Only the paragraphs you edit are checked again, in the background, and
+  squiggles are drawn for what is on screen — so a large document never stalls while you type. On a
+  freshly opened large document the squiggles fill in over a few seconds.
+- **The source panel** is spell-checked only while it is showing, and not at all for a document of
+  64 KB or more.
 
 ## If nothing is underlined
 

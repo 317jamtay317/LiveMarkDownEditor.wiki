@@ -62,6 +62,11 @@ a docs directory, a repository's `docs/`.
 - Anything your `.gitignore` ignores — `node_modules`, `bin`, build output — is shown **dimmed** rather
   than hidden, exactly as VS Code dims it. It still opens and works like anything else; the grey just
   says "not your notes". Outside a Git repository, or without Git installed, nothing is dimmed.
+- A dimmed **folder is only read when you expand it** — it shows *Loading…* for a moment, then its
+  contents — so a repository full of build output opens in a fraction of a second instead of the
+  editor walking every `bin` and `obj` folder first. Its own subfolders work the same way, one level at
+  a time. Opening a document that lives deep inside one still highlights it: the folders on the way are
+  read for you.
 - Within each folder, subfolders come first, then files, each sorted by name.
 - The tree **tracks the folder live**: a file or folder added, renamed or removed on disk — or an edited
   `.gitignore` — shows up without you doing anything. The circular arrow beside the folder name rescans
@@ -74,6 +79,21 @@ a docs directory, a repository's `docs/`.
 
 Browsing the tree never changes any document, and the folder panel keeps showing the folder even with
 no document open, so you can browse to one.
+
+### Go to file
+
+Press **`Ctrl+E`** (or click the **Go to file** box at the top of the tree) and type a few letters of a
+file's name or path — `ulang` finds `docs/domain/UbiquitousLanguage.md`. The letters only have to appear
+in order, and spaces separate parts that must each match, so `domain inv` finds
+`docs/domain/Invariants.md`.
+
+- Matches appear as you type, best first: a match in the file's own name before one that needs its
+  folders, then the closest match, then the shortest path.
+- **Up/Down** pick a match, **Enter** opens it (a click works too), and **Esc** clears the box and
+  brings the tree back just as you left it.
+- Files your `.gitignore` ignores are left out, so build output never crowds out your notes.
+
+(`Ctrl+P` stays Print — `Ctrl+E` is VS Code's other Quick Open shortcut.)
 
 ### The tree follows your tabs
 
@@ -138,6 +158,15 @@ you save next is offered that folder.
 
 The folder panel and the [outline](Finding-and-Navigating) share the left edge as two tabs of one
 dock, so neither costs you a whole column.
+
+## Large documents
+
+A document of 64 KB or more — about thirty printed pages — shows its first page straight away and loads
+the rest in the background while you read and scroll. Typing waits until it has finished loading (a few
+seconds for a very large file), so a half-loaded document can never be saved over the whole one. Spell
+check, word counts and the outline catch up in the background too, and typing stays instant however long
+the document is. Page View lays out only the part of the page you can see, so it is as quick as the
+plain view.
 
 ## Next
 

@@ -12,6 +12,7 @@ whole list in one place.
 | `Ctrl+S` | Save |
 | `Ctrl+Shift+S` | Save As |
 | `Ctrl+W` | Close the current tab |
+| `Ctrl+E` | Go to file in the open folder |
 
 ## Formatting
 
