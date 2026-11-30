@@ -49,7 +49,7 @@ paragraphs. Bulleted and numbered convert *between* each other rather than switc
 never have to un-list before re-listing.
 
 **Checklists** work anywhere: applied to plain paragraphs they make the list *and* tick-box it in one
-go. Click a checkbox in the document to tick or untick it — that is a real edit and is saved as
+go. Click a checkbox in the document to tick or untick it (the pointer turns to a hand over one) — that is a real edit and is saved as
 `[x]` or `[ ]`. Press `Enter` at the end of a task item and the new item gets its own empty checkbox.
 
 A checklist shows no bullet: the checkbox *is* the marker. A numbered checklist keeps its numbers.

@@ -9,6 +9,10 @@ instead of stretching to fill the window. A rule is drawn across the sheet where
 The sheet is always a whole number of pages tall: it shows a full page even when your document is
 shorter than one, and gains its next page as soon as the content outgrows the last.
 
+When the editor pane is narrower than the page — say with the side panel pinned on a smaller window —
+the page starts at the pane's left edge, so the line numbers stay in view, and a scroll bar along the
+bottom takes you across to the rest.
+
 Turn page view off (the page icon's dropdown) and the document simply fills the pane as a plain
 editing surface. Either way the file is identical — this is presentation only.
 
